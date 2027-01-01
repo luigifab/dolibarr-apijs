@@ -1,9 +1,9 @@
 <?php
 /**
  * Created D/24/12/2023
- * Updated D/24/12/2023
+ * Updated J/03/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/dolibarr-apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -35,7 +35,7 @@
 			$langs->loadLangs(['apijs@apijs']);
 			$text = $langs->trans('ApijsBrowserWarning', 'Firefox', $data['version'], 'href="https://www.mozilla.org/firefox"');
 		}
-		else if (($data['browser'] == 'Chrome') && ($data['version'] < 31)) {
+		else if (($data['browser'] == 'Chrome') && ($data['version'] < 32)) {
 			$langs->loadLangs(['apijs@apijs']);
 			$text = $langs->trans('ApijsBrowserWarning', 'Chrome', $data['version'], 'href="https://www.google.com/chrome"');
 		}

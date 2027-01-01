@@ -1,9 +1,9 @@
 <?php
 /**
  * Created V/17/11/2023
- * Updated L/28/07/2025
+ * Updated L/02/11/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/dolibarr-apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -17,11 +17,18 @@
  * GNU General Public License (GPL) for more details.
  */
 
-require_once(DOL_DOCUMENT_ROOT.'/core/class/commonhookactions.class.php');
-
-if (version_compare(DOL_VERSION, '19.0.0', '<') && !class_exists('CommonHookActions')) {
+if (version_compare(DOL_VERSION, '19.0.0', '>=')) {
+	require_once(DOL_DOCUMENT_ROOT.'/core/class/commonhookactions.class.php');
+}
+else if (!class_exists('CommonHookActions')) {
 	class CommonHookActions {
-		// compat
+		public $resprints; // compat
+	}
+}
+
+if (!function_exists('getNonce')) {
+	function getNonce() {
+		return ''; // compat
 	}
 }
 
@@ -36,17 +43,12 @@ class ActionsApijs extends CommonHookActions {
 		if (!empty($conf->apijs->enabled)) {
 
 			$file  = ($langs->trans('DIRECTION') == 'rtl') ? 'css/apijs-screen-rtl.min.css' : 'css/apijs-screen.min.css';
-			$html  = '<link rel="stylesheet" media="screen" type="text/css" href="'.$this->getUrl($conf, $file).'">'."\n";
-			$html .= '<link rel="stylesheet" media="print"  type="text/css" href="'.$this->getUrl($conf, 'css/apijs-print.min.css').'">'."\n";
-			$html .= '<link rel="prefetch" type="font/woff2" as="font" href="'.$this->getLru($conf, 'fonts/apijs/fontello.woff2').'">'."\n";
-			$html .= '<script nonce="'.getNonce().'" src="'.$this->getUrl($conf, 'js/apijs.min.js').'"></script>'."\n";
+			$html  = '<link rel="stylesheet" media="screen" type="text/css" href="'.$this->getUrl($file).'">'."\n";
+			$html .= '<link rel="stylesheet" media="print"  type="text/css" href="'.$this->getUrl('css/apijs-print.min.css').'">'."\n";
+			$html .= '<link rel="prefetch" type="font/woff2" as="font" href="'.$this->getLnk('fonts/apijs/fontello.woff2').'">'."\n";
+			$html .= '<script nonce="'.getNonce().'" src="'.$this->getUrl('js/apijs.min.js').'"></script>'."\n";
 
-			if (version_compare(DOL_VERSION, '19.0.0', '>='))
-				$this->resprints = $html;
-			else if (empty($hookmanager->resPrint))
-				$hookmanager->resPrint = $html;
-			else
-				$hookmanager->resPrint .= $html;
+			$this->resprints = $html;
 		}
 
 		return 0;
@@ -66,22 +68,17 @@ class ActionsApijs extends CommonHookActions {
 				$html = '<script nonce="'.getNonce().'">alert("Apijs: '.addslashes($t->getMessage()).'");</script>'."\n";
 			}
 
-			if (version_compare(DOL_VERSION, '19.0.0', '>='))
-				$this->resprints = $html;
-			else if (empty($hookmanager->resPrint))
-				$hookmanager->resPrint = $html;
-			else
-				$hookmanager->resPrint .= $html;
+			$this->resprints = $html;
 		}
 
 		return 0;
 	}
 
-	protected function getUrl($conf, $file) {
-		return dol_buildpath('custom/apijs/'.$file, 1).'?v=698';
+	protected function getUrl($file) {
+		return dol_buildpath('custom/apijs/'.$file, 1).'?v=699';
 	}
 
-	protected function getLru($conf, $file) {
+	protected function getLnk($file) {
 		return dol_buildpath('custom/apijs/'.$file, 1).'?a3ab5acff3';
 	}
 }
